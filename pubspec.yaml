@@ -1,0 +1,46 @@
+name: hrms_mobile
+description: c2eHRMS employee self-service mobile app (Flutter) — consumes the existing HRMS.API.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Networking
+  dio: ^5.7.0
+
+  # Secure token storage (Keychain on iOS, Keystore-backed EncryptedSharedPreferences on Android)
+  flutter_secure_storage: ^9.2.2
+
+  # Local SQLite database for offline attendance queue and mobile cache.
+  sqflite: ^2.4.2
+  path: ^1.9.1
+
+  # Decode the JWT locally to read employee_id / company_id claims (API never returns these
+  # separately — see AuthController notes: login only returns AccessToken + ExpiresAt).
+  jwt_decoder: ^2.0.1
+
+  # Simple state management (AuthState, shared across screens)
+  provider: ^6.1.2
+
+  # GPS for attendance check-in/out (CheckInRequest takes Latitude/Longitude)
+  geolocator: ^13.0.1
+
+  # Free OpenStreetMap tiles for the attendance geofence preview.
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
